@@ -17,6 +17,12 @@ const T = {
   java: { cmd: "java", args: ["-version"], why: "Java builds", install: "https://adoptium.net" },
   haxe: { cmd: "haxe", args: ["--version"], why: "Haxe builds", install: "https://haxe.org/download" },
   godot: { cmd: "godot", args: ["--version"], why: "exports Godot projects (optional: you can use the editor)", install: "https://godotengine.org/download" },
+  flutter: { cmd: "flutter", args: ["--version"], why: "builds Flutter apps for the web", install: "https://docs.flutter.dev/get-started/install" },
+  gradle: { cmd: process.platform === "win32" ? "gradlew.bat" : "./gradlew", args: ["--version"], why: "Kotlin / Java builds (project wrapper)", install: "comes with the project (gradlew)" },
+  qmake: { cmd: "qmake", args: ["--version"], why: "Qt builds (install Qt for WebAssembly)", install: "https://doc.qt.io/qt-6/wasm.html" },
+  zig: { cmd: "zig", args: ["version"], why: "Zig builds", install: "https://ziglang.org/download" },
+  ruby: { cmd: "ruby", args: ["--version"], why: "Ruby projects", install: "https://www.ruby-lang.org" },
+  pyxel: { cmd: process.platform === "win32" ? "python" : "python3", args: ["-c", "__import__('pyxel')"], why: "packs Pyxel games for the web", install: "pip install pyxel" },
   npx: { cmd: process.platform === "win32" ? "npx.cmd" : "npx", args: ["--version"], why: "runs web packagers (love.js, electron shims)", install: "comes with Node.js" },
 };
 
@@ -45,6 +51,23 @@ export const RECIPE_TOOLS = {
   dos: ["node"],
   "windows-exe": ["node"],
   "emulated-rom": ["node"],
+  construct: ["node"],
+  gdevelop: ["node"],
+  "gb-studio": ["node"],
+  ags: ["node"],
+  cocos: ["node"],
+  solar2d: ["node"],
+  ruby: ["node", "ruby"],
+  clickteam: ["node"],
+  "interactive-fiction": ["node", "npx"],
+  pyxel: ["node", "python", "pyxel"],
+  flutter: ["node", "flutter"],
+  kotlin: ["node", "java", "gradle"],
+  qt: ["node", "emcc", "qmake"],
+  "zig-odin-nim": ["node", "emcc", "zig"],
+  processing: ["node"],
+  scummvm: ["node"],
+  "doom-quake": ["node"],
 };
 
 export function checkTool(name) {

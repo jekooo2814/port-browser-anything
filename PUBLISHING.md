@@ -1,48 +1,44 @@
-# Publicar en npm
+# Publishing to npm (maintainers)
 
-Cuando el paquete esté en npm, cualquiera podrá usarlo sin clonar nada:
+Users run the CLI with `npx port-browser-anything …`, so every release must reach npm.
 
-```sh
-npx port-browser-anything go
-```
+## 1. First publish (manual, once)
 
-## 1. Primera publicación (manual, solo una vez)
+npm only lets you configure automatic publishing for packages that already exist, so the very first version is published by hand.
 
-npm solo permite configurar la publicación automática en paquetes que ya existen, así que la primera vez se publica a mano.
-
-1. Crea una cuenta en https://www.npmjs.com/signup y **activa la verificación en dos pasos** (Account → Two-Factor Authentication).
-2. En la carpeta del repositorio:
+1. Create an account at https://www.npmjs.com/signup and **enable two-factor authentication** (Account → Two-Factor Authentication).
+2. In the repository folder:
    ```sh
    npm login
    npm test
-   npm pack --dry-run     # revisa la lista: bin/, src/, templates/, skills/, README, LICENSE
+   npm pack --dry-run     # check the list: bin/, src/, templates/, skills/, README, LICENSE
    npm publish --access public
    ```
-3. Compruébalo desde otra carpeta: `npx port-browser-anything --version` → `0.1.0`.
+3. Check it from another folder: `npx port-browser-anything --version`.
 
-## 2. Activar la publicación automática (Trusted Publishing)
+## 2. Enable automatic publishing (Trusted Publishing)
 
-Así las siguientes versiones se publican desde GitHub Actions sin guardar ningún token.
+Later versions are published from GitHub Actions without storing any token.
 
 1. https://www.npmjs.com/package/port-browser-anything → **Settings** → **Trusted Publisher** → **GitHub Actions**.
-2. Rellena:
+2. Fill in:
    - Organization or user: `jekooo2814`
    - Repository: `port-browser-anything`
    - Workflow filename: `release.yml`
-   - Environment: (vacío)
-3. Recomendado: en esa misma página, en **Publishing access**, elige *"Require two-factor authentication and disallow tokens"*.
+   - Environment: (empty)
+3. Recommended: on the same page, under **Publishing access**, choose *"Require two-factor authentication and disallow tokens"*.
 
-## 3. Publicar una versión nueva
+## 3. Release a new version
 
 ```sh
-npm version patch        # 0.1.0 → 0.1.1 (o minor / major); crea el commit y la etiqueta v0.1.1
+npm version minor        # 0.2.0 → 0.3.0 (or patch / major); creates the commit and the v0.3.0 tag
 git push --follow-tags
 ```
 
-El workflow [`release.yml`](.github/workflows/release.yml) comprueba que la etiqueta coincide con `package.json`, pasa los tests y publica con *provenance* (npm muestra que el paquete se compiló desde este repositorio).
+The [`release.yml`](.github/workflows/release.yml) workflow checks that the tag matches `package.json`, runs the tests and publishes with *provenance* (npm shows that the package was built from this repository).
 
-Mantén también `version` de `.claude-plugin/plugin.json` igual que la de `package.json`.
+Keep `version` in `.claude-plugin/plugin.json` equal to the one in `package.json`.
 
-## 4. Nota sobre las publicaciones por etapas
+## 4. Staged releases
 
-npm puede retener una versión nueva como *staged release* (aparece una versión `0.0.0-stage` de reserva) hasta que la apruebes en npmjs.com con tu verificación en dos pasos. Hasta entonces `npx` instala la reserva vacía: comprueba siempre `npm view port-browser-anything dist-tags`.
+npm may hold a new version as a *staged release* (a `0.0.0-stage` placeholder appears) until you approve it on npmjs.com with your second factor. Until then `npx` installs the previous version: always check `npm view port-browser-anything dist-tags`.

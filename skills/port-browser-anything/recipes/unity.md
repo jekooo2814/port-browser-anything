@@ -17,4 +17,6 @@ Batch mode (agent): add an editor script with `BuildPipeline.BuildPlayer(..., "w
 - No `System.Threading` threads, no raw sockets (use WebSockets / Unity Transport WebSocket), no `System.IO` outside `Application.persistentDataPath` (IndexedDB-backed; call `PlayerPrefs.Save()`).
 - Plugins with native DLLs won't work; look for WebGL-compatible versions or `.jslib` replacements.
 - Mobile browsers work from Unity 2022+; keep memory modest.
+- Unity 6.1+: **WebGPU** is available as an *experimental* graphics API. Keep **WebGL2** in the list as a fallback (Unity tries the APIs in order). No realtime GI on the web.
+- Long first load: keep the loading bar of the default template and enable *Data Caching* so the second visit is instant.
 - Shrink: Code stripping High, texture compression ASTC/ETC2 or DXT, remove unused packages.

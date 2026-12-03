@@ -1,10 +1,28 @@
 {
   "name": "port-browser-anything",
-  "version": "0.1.1",
-  "description": "Port any game or app to the web browser: engine detection, 24 porting recipes, checks and publishing.",
-  "author": { "name": "port-browser-anything contributors" },
+  "version": "0.2.0",
+  "description": "Port any game or app to the web browser: engine detection, 41 porting recipes, build checks, publishing, plus an MCP server.",
+  "author": {
+    "name": "port-browser-anything contributors"
+  },
   "homepage": "https://github.com/jekooo2814/port-browser-anything",
   "repository": "https://github.com/jekooo2814/port-browser-anything",
   "license": "MIT",
-  "keywords": ["webassembly", "html5", "port", "browser", "game"]
+  "keywords": [
+    "webassembly",
+    "html5",
+    "port",
+    "browser",
+    "game"
+  ],
+  "mcpServers": {
+    "port-browser-anything": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "port-browser-anything",
+        "mcp"
+      ]
+    }
+  }
 }

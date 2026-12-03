@@ -91,7 +91,7 @@ export const DETECTORS = [
     test: ({ files }) => has(files, (f) => base(f) === "game.project") ? 100 : 0,
   },
   {
-    id: "construct", name: "Construct 2/3", recipe: "web-already", difficulty: 1,
+    id: "construct", name: "Construct 2/3", recipe: "construct", difficulty: 1,
     test: ({ files }) => has(files, (f) => ext(f) === ".c3p" || ext(f) === ".capx" || ext(f) === ".c3proj") ? 95 : 0,
   },
   {
@@ -125,7 +125,7 @@ export const DETECTORS = [
     test: ({ files }) => has(files, (f) => ext(f) === ".sb3" || ext(f) === ".sb2" || ext(f) === ".sb") ? 95 : 0,
   },
   {
-    id: "twine", name: "Twine interactive fiction", recipe: "web-already", difficulty: 1,
+    id: "twine", name: "Twine interactive fiction", recipe: "interactive-fiction", difficulty: 1,
     test: ({ files, root }) =>
       has(files, (f) => ext(f) === ".twee" || ext(f) === ".tw") ||
       grepAny(root, files, (f) => ext(f) === ".html", /tw-storydata/) ? 90 : 0,
@@ -178,6 +178,88 @@ export const DETECTORS = [
     },
   },
   {
+    id: "gdevelop", name: "GDevelop", recipe: "gdevelop", difficulty: 1,
+    test: ({ files, root }) => grepAny(root, files, (f) => ext(f) === ".json" && !f.includes("/"), /"gdVersion"\s*:/) ? 98 : 0,
+  },
+  {
+    id: "gbstudio", name: "GB Studio", recipe: "gb-studio", difficulty: 1,
+    test: ({ files }) => has(files, (f) => ext(f) === ".gbsproj") ? 98 : 0,
+  },
+  {
+    id: "ags", name: "Adventure Game Studio", recipe: "ags", difficulty: 2,
+    test: ({ files }) => has(files, (f) => base(f) === "game.agf" || ext(f) === ".ags") ? 98 : 0,
+  },
+  {
+    id: "cocos", name: "Cocos Creator / Cocos2d", recipe: "cocos", difficulty: 2,
+    test: ({ files, root }) =>
+      grepAny(root, files, (f) => base(f) === "package.json" || base(f) === "project.json" || base(f) === ".cocos-project.json", /"creator"\s*:|cocos-creator|"engine"\s*:\s*"cocos|cocos2d/i) ? 93 : 0,
+  },
+  {
+    id: "solar2d", name: "Solar2D (Corona SDK, Lua)", recipe: "solar2d", difficulty: 2,
+    test: ({ files }) => has(files, (f) => base(f) === "build.settings") && has(files, (f) => base(f) === "main.lua") ? 96 : 0,
+  },
+  {
+    id: "dragonruby", name: "DragonRuby Game Toolkit", recipe: "ruby", difficulty: 1,
+    test: ({ files, root }) =>
+      has(files, (f) => /(^|\/)app\/main\.rb$/.test(f)) && grepAny(root, files, (f) => ext(f) === ".rb", /\bargs\.(outputs|inputs|state)\b|def tick\b/) ? 96 : 0,
+  },
+  {
+    id: "ruby", name: "Ruby (Gosu, DXRuby, scripts)", recipe: "ruby", difficulty: 3,
+    test: ({ files }) => has(files, (f) => base(f) === "gemfile") || count(files, (f) => ext(f) === ".rb") > 0 ? 45 : 0,
+  },
+  {
+    id: "clickteam", name: "Clickteam Fusion", recipe: "clickteam", difficulty: 2,
+    test: ({ files }) => has(files, (f) => ext(f) === ".mfa") ? 96 : 0,
+  },
+  {
+    id: "ink", name: "Ink / Inform / ChoiceScript / Bitsy (interactive fiction)", recipe: "interactive-fiction", difficulty: 1,
+    test: ({ files }) =>
+      has(files, (f) => [".ink", ".ni", ".inform", ".z3", ".z5", ".z8", ".ulx", ".gblorb", ".zblorb", ".bitsy"].includes(ext(f)) || /(^|\/)scenes\/startup\.txt$/.test(f)) ? 92 : 0,
+  },
+  {
+    id: "pyxel", name: "Python + Pyxel (retro engine)", recipe: "pyxel", difficulty: 1,
+    test: ({ files, root }) =>
+      has(files, (f) => ext(f) === ".pyxres" || ext(f) === ".pyxapp") ||
+      grepAny(root, files, (f) => ext(f) === ".py", /^\s*(import pyxel|from pyxel)/m, 200) ? 94 : 0,
+  },
+  {
+    id: "flutter", name: "Flutter / Flame (Dart)", recipe: "flutter", difficulty: 2,
+    test: ({ files, root }) => grepAny(root, files, (f) => base(f) === "pubspec.yaml", /\bflutter\b/) ? 93 : 0,
+  },
+  {
+    id: "kotlin", name: "Kotlin (KorGE, Compose Multiplatform)", recipe: "kotlin", difficulty: 3,
+    test: ({ files, root }) =>
+      grepAny(root, files, (f) => /build\.gradle\.kts$/.test(f), /korge|compose|kotlin\("multiplatform"\)|kotlin\.multiplatform/i) ? 91 : 0,
+  },
+  {
+    id: "qt", name: "Qt (C++ / QML)", recipe: "qt", difficulty: 3,
+    test: ({ files, root }) =>
+      has(files, (f) => ext(f) === ".pro" || ext(f) === ".qml") ||
+      grepAny(root, files, (f) => base(f) === "cmakelists.txt", /find_package\s*\(\s*Qt[56]/i) ? 88 : 0,
+  },
+  {
+    id: "zig-odin-nim", name: "Zig / Odin / Nim / D", recipe: "zig-odin-nim", difficulty: 3,
+    test: ({ files }) => has(files, (f) => base(f) === "build.zig" || [".zig", ".odin", ".nim", ".nimble", ".d"].includes(ext(f))) ? 80 : 0,
+  },
+  {
+    id: "processing", name: "Processing / p5.js sketch", recipe: "processing", difficulty: 1,
+    test: ({ files }) => has(files, (f) => ext(f) === ".pde") ? 92 : 0,
+  },
+  {
+    id: "js-bundled", name: "JavaScript/TypeScript game (Phaser, PixiJS, Three.js, Babylon, Kaboom…)", recipe: "web-already", difficulty: 1,
+    test: ({ files, root }) =>
+      grepAny(root, files, (f) => base(f) === "package.json" && !f.includes("node_modules"), /"(phaser|pixi\.js|three|@babylonjs\/core|kaboom|kaplay|excalibur|melonjs|playcanvas|vite|webpack|parcel)"\s*:/) ? 60 : 0,
+  },
+  {
+    id: "scummvm", name: "Classic adventure game data (SCUMM, Sierra AGI/SCI…)", recipe: "scummvm", difficulty: 2,
+    test: ({ files }) =>
+      has(files, (f) => /\.(la0|la1|000|001|lfl|sou)$/i.test(f) || /^(resource\.map|resource\.000|vol\.0|logdir|words\.tok)$/i.test(base(f))) ? 88 : 0,
+  },
+  {
+    id: "doom-quake", name: "Doom / Quake / Build-engine data (WAD, PAK, GRP)", recipe: "doom-quake", difficulty: 2,
+    test: ({ files }) => has(files, (f) => [".wad", ".pk3", ".pak", ".grp"].includes(ext(f))) ? 86 : 0,
+  },
+  {
     id: "electron", name: "Electron desktop app", recipe: "electron", difficulty: 2,
     test: ({ files, root }) =>
       grepAny(root, files, (f) => base(f) === "package.json", /"electron"\s*:/) ? 90 : 0,
@@ -225,5 +307,52 @@ export function detect(root) {
       try { return s + fs.statSync(path.join(root, f)).size; } catch { return s; }
     }, 0) / 1e5) / 10,
   };
-  return { root: path.resolve(root), matches: results, stats };
+  return { root: path.resolve(root), matches: results, version: engineVersion(root, files, results[0]?.id), blockers: blockers(root, files), stats };
+}
+
+/** Best-effort engine version (the port must use the same major version). */
+function engineVersion(root, files, id) {
+  const first = (pred) => files.find(pred);
+  if (id === "godot") {
+    const t = read(root, first((f) => base(f) === "project.godot"), 20_000);
+    const m = t.match(/config\/features=PackedStringArray\("(\d+\.\d+)/);
+    return m ? `Godot ${m[1]}` : /config_version=4/.test(t) ? "Godot 3.x" : null;
+  }
+  if (id === "unity") {
+    const m = read(root, first((f) => f.endsWith("ProjectSettings/ProjectVersion.txt")) || "", 2000).match(/m_EditorVersion:\s*(\S+)/);
+    return m ? `Unity ${m[1]}` : null;
+  }
+  if (id === "unreal") {
+    const m = read(root, first((f) => ext(f) === ".uproject"), 5000).match(/"EngineAssociation"\s*:\s*"([^"]+)"/);
+    return m ? `Unreal ${m[1]}` : null;
+  }
+  if (id === "gamemaker") {
+    const m = read(root, first((f) => ext(f) === ".yyp") || "", 50_000).match(/"IDEVersion"\s*:\s*"([^"]+)"|"MetaData"\s*:\s*\{\s*"IDEVersion"\s*:\s*"([^"]+)"/);
+    return m ? `GameMaker ${m[1] || m[2]}` : null;
+  }
+  return null;
+}
+
+/** Things that usually need work on the web. Cheap text scan, not a proof. */
+function blockers(root, files) {
+  const out = [];
+  const add = (msg) => out.includes(msg) || out.push(msg);
+  const natives = files.filter((f) => [".dll", ".so", ".dylib"].includes(ext(f)) && !/(^|\/)(Library|Plugins\/x86|Packages)\//.test(f));
+  if (natives.length) add(`native libraries (${natives.slice(0, 3).join(", ")}${natives.length > 3 ? "…" : ""}): need a web build or a replacement`);
+  const src = files.filter((f) => [".py", ".c", ".cpp", ".cc", ".h", ".hpp", ".rs", ".go", ".cs", ".java", ".lua", ".gd", ".hx", ".js", ".ts", ".rb", ".kt"].includes(ext(f))).slice(0, 400);
+  const rules = [
+    [/\b(socket\.socket|TcpClient|UdpClient|std::net::TcpStream|net\.Dial|java\.net\.Socket|SDLNet_|enet_|asio::ip::tcp|PacketPeerUDP|StreamPeerTCP)/, "raw TCP/UDP networking: needs WebSockets/WebRTC on the web"],
+    [/\b(std::thread|pthread_create|threading\.Thread|new Thread\(|Task\.Run|thread::spawn|go func\(|Thread\.new\b)/, "threads: export single-threaded, or keep threads and run `pba wrap` (cross-origin isolation)"],
+    [/\b(subprocess\.|os\.system\(|Process\.Start|std::process::Command|exec\.Command|Runtime\.getRuntime\(\)\.exec|OS\.execute)/, "starts other programs: impossible in a browser, remove or replace"],
+    [/\b(Steamworks|SteamAPI|steam_api|GodotSteam|Facepunch\.Steamworks|Discord(RPC|_|GameSDK))/, "platform SDKs (Steam/Discord): disable them in the web build"],
+    [/\b(while\s*\(\s*(true|1)\s*\)|while True:|loop\s*\{)/, "possible blocking main loop: must yield every frame on the web (see SKILL.md)"],
+    [/\b(glBegin|glEnd|glVertex[234]f|glMatrixMode)\b/, "legacy fixed-function OpenGL: WebGL needs shaders (Emscripten -sLEGACY_GL_EMULATION may help)"],
+    [/(winreg|RegOpenKey|Microsoft\.Win32\.Registry|<windows\.h>|ctypes\.windll)/, "Windows-only APIs: replace them"],
+  ];
+  for (const f of src) {
+    const t = read(root, f, 80_000);
+    for (const [re, msg] of rules) if (re.test(t)) add(msg);
+    if (out.length >= rules.length + 1) break;
+  }
+  return out;
 }

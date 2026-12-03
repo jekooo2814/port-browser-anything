@@ -1,7 +1,7 @@
 {
   "name": "port-browser-anything",
-  "version": "0.1.1",
-  "description": "Bring any game or app to the web browser with your AI coding agent. Detects the engine, picks the porting recipe, checks, wraps, serves and deploys the web build.",
+  "version": "0.2.0",
+  "description": "Bring any game or app to the web browser with your AI coding agent. Detects the engine, picks one of 41 porting recipes, checks, wraps, serves, zips and deploys the web build. Includes an MCP server.",
   "type": "module",
   "bin": {
     "pba": "bin/pba.mjs",
@@ -12,8 +12,7 @@
     "src",
     "templates",
     "skills",
-    "llms.txt",
-    "README.es.md"
+    "llms.txt"
   ],
   "scripts": {
     "test": "node --test",
@@ -40,7 +39,15 @@
     "ai",
     "agent",
     "claude-code",
-    "skill"
+    "skill",
+    "mcp",
+    "model-context-protocol",
+    "gamemaker",
+    "construct",
+    "gdevelop",
+    "renpy",
+    "rpgmaker",
+    "itch"
   ],
   "homepage": "https://jekooo2814.github.io/port-browser-anything/",
   "bugs": {

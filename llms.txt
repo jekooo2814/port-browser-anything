@@ -1,16 +1,18 @@
 # port-browser-anything
 
-> Skill + zero-dependency CLI that lets an AI coding agent port any game or app (Godot, Unity, pygame, C/C++, Rust, Go, C#, Java, LÖVE, Ren'Py, RPG Maker, GameMaker, Flash, DOS, Electron, Python…) to the web browser, verify it and publish it. Written for users with no programming experience.
+> Skill + zero-dependency CLI + MCP server that lets an AI coding agent port any game or app (Godot, Unity, GameMaker, Construct, GDevelop, pygame, Pyxel, C/C++, Rust, Go, C#, Java, Kotlin, Flutter, Qt, LÖVE, Ren'Py, RPG Maker, AGS, Twine/Ink, Flash, DOS, Doom/ScummVM data, Electron, Python…) to the web browser, verify it and publish it. Written for users with no programming experience.
 
 ## Use
 - Workflow to follow: https://github.com/jekooo2814/port-browser-anything/blob/main/skills/port-browser-anything/SKILL.md
-- Recipes (one per engine): https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes
-- CLI (npm): `npx port-browser-anything <go|detect|doctor|prompt|recipes|check|wrap|serve|deploy|setup>` (or `npm install -g port-browser-anything`, then `pba …`)
+- Recipes (41, one per engine/format): https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes
+- Troubleshooting (console errors → fixes): https://github.com/jekooo2814/port-browser-anything/blob/main/skills/port-browser-anything/troubleshooting.md
+- CLI (npm): `npx port-browser-anything <go|detect|doctor|recipes|recipe|prompt|check|wrap|serve|zip|deploy|troubleshoot|setup|mcp>`
+- MCP server: `npx -y port-browser-anything mcp` (tools: get_workflow, detect_project, get_recipe, list_recipes, check_tools, check_build, wrap_build, serve_build, zip_build, write_deploy_workflow, get_troubleshooting, make_prompt)
 
 ## Workflow summary
 1. Work on a copy. Only port what the user has the rights to.
-2. `detect` → read the recipe → tell the user plan, difficulty and limitations.
+2. `detect` (engine, version, web blockers) → `recipe <id>` → tell the user plan, difficulty and limitations.
 3. Strategy ladder: engine web export > recompile to WebAssembly > web emulator/VM > rewrite.
-4. Build into `web-build/`; loop `check` → `serve` → read browser console → fix.
+4. Build into `web-build/`; loop `check` → `serve` → read browser console → fix (troubleshooting.md). Then `wrap` (threads, audio unlock, PWA, touch, fullscreen).
 5. Done = 0 check errors, no console errors, gameplay reachable, input + audio work, saves persist, works from a sub-folder URL.
-6. Publish (with the user's OK): `deploy` (GitHub Pages) or itch.io zip. Report in plain language.
+6. Publish (with the user's OK): `deploy` (GitHub Pages) or `zip` (itch.io). Report in plain language.

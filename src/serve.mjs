@@ -22,15 +22,19 @@ export const MIME = {
   ".data": "application/octet-stream", ".pck": "application/octet-stream",
   ".unityweb": "application/octet-stream", ".mem": "application/octet-stream",
   ".zip": "application/zip", ".jsdos": "application/zip", ".apk": "application/octet-stream",
+  ".avif": "image/avif", ".opus": "audio/ogg", ".flac": "audio/flac", ".aac": "audio/aac",
+  ".glb": "model/gltf-binary", ".gltf": "model/gltf+json", ".ktx2": "image/ktx2",
+  ".map": "application/json", ".csv": "text/csv; charset=utf-8", ".md": "text/markdown; charset=utf-8",
 };
 
-export function serve(dir, { port = 8080, host = "127.0.0.1", isolate = true, log = console.log } = {}) {
+export function serve(dir, { port = 8080, host = "127.0.0.1", isolate = true, log = console.log, fallback = false } = {}) {
   const root = path.resolve(dir);
+  if (!fs.existsSync(root)) return Promise.reject(new Error(`Folder not found: ${root}`));
   const server = http.createServer((req, res) => {
     let urlPath;
     try { urlPath = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { res.writeHead(400).end(); return; }
     let file = path.join(root, urlPath);
-    if (!file.startsWith(root)) { res.writeHead(403).end("Forbidden"); return; }
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end("Forbidden"); return; }
     try { if (fs.statSync(file).isDirectory()) file = path.join(file, "index.html"); } catch { /* handled below */ }
 
     let encoding = null;
@@ -50,11 +54,21 @@ export function serve(dir, { port = 8080, host = "127.0.0.1", isolate = true, lo
       headers["Cross-Origin-Embedder-Policy"] = "require-corp";
       headers["Cross-Origin-Resource-Policy"] = "cross-origin";
     }
+    headers["Content-Length"] = fs.statSync(file).size;
     res.writeHead(200, headers);
+    if (req.method === "HEAD") { res.end(); return; }
     fs.createReadStream(file).pipe(res);
   });
+  // fallback: if the port is busy, try the next ones (8080 → 8081 …).
   return new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(port, host, () => resolve(server));
+    let tries = 0;
+    const attempt = (p) => {
+      server.once("error", (e) => {
+        if (fallback && e.code === "EADDRINUSE" && tries++ < 20) attempt(p + 1);
+        else reject(e);
+      });
+      server.listen(p, host, () => resolve(server));
+    };
+    attempt(port);
   });
 }

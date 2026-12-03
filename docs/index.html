@@ -13,9 +13,6 @@
   main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
   h1 { font-size: clamp(28px, 5vw, 40px); line-height:1.15; margin:0 0 8px; }
   .lead { color:var(--muted); margin:0 0 32px; }
-  .lang { float:right; font-size:14px; }
-  .lang button { background:none; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:4px 10px; cursor:pointer; }
-  .lang button[aria-pressed="true"] { border-color:var(--accent); color:var(--accent); }
   section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; }
   h2 { font-size:17px; margin:0 0 12px; }
   h2 span { color:var(--accent); margin-right:6px; }
@@ -35,146 +32,126 @@
 </head>
 <body>
 <main>
-  <div class="lang" role="group" aria-label="Language">
-    <button data-lang="en" aria-pressed="true">EN</button>
-    <button data-lang="es" aria-pressed="false">ES</button>
-  </div>
-  <h1 data-i18n="title">Put your game in the browser</h1>
-  <p class="lead" data-i18n="lead">Answer three questions, copy the text, paste it into your AI agent. It does the rest and explains every step.</p>
+  <h1>Put your game in the browser</h1>
+  <p class="lead">Answer three questions, copy the text, paste it into your AI agent. It does the rest and explains every step. 41 engines and formats supported.</p>
 
   <section>
-    <h2><span>1</span><span data-i18n="q1">What is your game or app made with?</span></h2>
+    <h2><span>1</span><span>What is your game or app made with?</span></h2>
     <div class="grid" id="engines"></div>
   </section>
 
   <section>
-    <h2><span>2</span><span data-i18n="q2">Which AI agent will you use?</span></h2>
+    <h2><span>2</span><span>Which AI agent will you use?</span></h2>
     <div class="grid" id="agents"></div>
   </section>
 
   <section>
-    <h2><span>3</span><span data-i18n="q3">Where do you want to publish it?</span></h2>
+    <h2><span>3</span><span>Where do you want to publish it?</span></h2>
     <div class="grid" id="targets"></div>
   </section>
 
   <section>
-    <h2><span>✓</span><span data-i18n="out">Your prompt</span></h2>
+    <h2><span>✓</span><span>Your prompt</span></h2>
     <pre id="prompt"></pre>
     <div class="row">
-      <button class="btn" id="copy" data-i18n="copy">Copy</button>
-      <span class="done" id="copied" hidden data-i18n="copied">Copied!</span>
+      <button class="btn" id="copy">Copy</button>
+      <span class="done" id="copied" hidden>Copied!</span>
     </div>
   </section>
 
   <section>
-    <h2 data-i18n="how">Then</h2>
+    <h2>Then</h2>
     <ol id="steps"></ol>
+  </section>
+
+  <section>
+    <h2>Use it every day (optional)</h2>
+    <p class="hint">Install the skill once so your agent knows it without the long prompt, or connect the MCP server to any MCP app (Claude Desktop, Cursor, VS Code, Windsurf…).</p>
+    <pre>npx port-browser-anything setup
+claude mcp add port-browser-anything -- npx -y port-browser-anything mcp</pre>
   </section>
 
   <footer>
     <a href="https://github.com/jekooo2814/port-browser-anything">GitHub</a> ·
-    <a href="https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes" data-i18n="recipes">All recipes</a> ·
-    <span data-i18n="rights">Only port what you made or have the right to share.</span>
+    <a href="https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes">All recipes</a> ·
+    <span>Only port what you made or have the right to share.</span>
   </footer>
 </main>
+
 
 <script>
 const REPO = "https://github.com/jekooo2814/port-browser-anything";
 const NPX = "npx port-browser-anything";
+// [recipe id, icon, label]
 const ENGINES = [
-  ["auto", "🔍", { en: "I don't know", es: "No lo sé" }],
-  ["godot", "🤖", "Godot"], ["unity", "🎲", "Unity"], ["pygame", "🐍", "Python / pygame"],
-  ["c-cpp", "⚙️", "C / C++"], ["rust", "🦀", "Rust"], ["csharp", "#️⃣", "C# / MonoGame"],
-  ["java", "☕", "Java / libGDX"], ["love2d", "💙", "LÖVE (Lua)"], ["gamemaker", "🕹️", "GameMaker"],
-  ["renpy", "📖", "Ren'Py"], ["rpgmaker", "🗡️", "RPG Maker"], ["flash", "⚡", "Flash (.swf)"],
-  ["dos", "💾", "MS-DOS"], ["electron", "🖥️", "Electron"], ["go", "🐹", "Go"],
-  ["scratch", "🐱", "Scratch"], ["python-app", "📊", { en: "Python app", es: "App de Python" }],
+  ["auto", "🔍", "I don't know"],
+  ["godot", "🤖", "Godot"], ["unity", "🎲", "Unity"], ["gamemaker", "🕹️", "GameMaker"],
+  ["construct", "🧩", "Construct"], ["gdevelop", "🟣", "GDevelop"], ["defold", "🔷", "Defold"],
+  ["pygame", "🐍", "Python / pygame"], ["pyxel", "👾", "Pyxel"], ["love2d", "💙", "LÖVE (Lua)"],
+  ["c-cpp", "⚙️", "C / C++ (SDL, raylib)"], ["rust", "🦀", "Rust"], ["go", "🐹", "Go"],
+  ["csharp", "#️⃣", "C# / MonoGame"], ["java", "☕", "Java / libGDX"], ["kotlin", "🟪", "Kotlin"],
+  ["flutter", "🐦", "Flutter / Flame"], ["haxe", "🟧", "Haxe / HaxeFlixel"], ["qt", "🟩", "Qt"],
+  ["renpy", "📖", "Ren'Py"], ["rpgmaker", "🗡️", "RPG Maker"], ["ags", "🕵️", "Adventure Game Studio"],
+  ["interactive-fiction", "📜", "Twine / Ink / Inform"], ["gb-studio", "🟢", "GB Studio"], ["pico8", "🍓", "PICO-8"],
+  ["scratch", "🐱", "Scratch"], ["cocos", "🥥", "Cocos"], ["solar2d", "☀️", "Solar2D"],
+  ["clickteam", "🖱️", "Clickteam Fusion"], ["ruby", "💎", "Ruby / DragonRuby"], ["processing", "🎨", "Processing"],
+  ["flash", "⚡", "Flash (.swf)"], ["dos", "💾", "MS-DOS"], ["scummvm", "🏴‍☠️", "SCUMM / Sierra data"],
+  ["doom-quake", "👹", "Doom / Quake data"], ["emulated-rom", "🎮", "Console homebrew ROM"],
+  ["electron", "🖥️", "Electron"], ["python-app", "📊", "Python app"], ["unreal", "🏛️", "Unreal"],
+  ["windows-exe", "🪟", "Only a Windows .exe"],
 ];
 const AGENTS = [
-  ["claude", "Claude Code"], ["codex", "Codex"], ["cursor", "Cursor"], ["gemini", "Gemini CLI"], ["other", { en: "Other", es: "Otro" }],
+  ["claude", "Claude Code"], ["codex", "Codex"], ["cursor", "Cursor"], ["gemini", "Gemini CLI"],
+  ["copilot", "GitHub Copilot"], ["other", "Other"],
 ];
-const TARGETS = [
-  ["pages", "GitHub Pages"], ["itch", "itch.io"], ["local", { en: "Only on my PC", es: "Solo en mi PC" }],
-];
-const T = {
-  en: {
-    title: "Put your game in the browser", lead: "Answer three questions, copy the text, paste it into your AI agent. It does the rest and explains every step.",
-    q1: "What is your game or app made with?", q2: "Which AI agent will you use?", q3: "Where do you want to publish it?",
-    out: "Your prompt", copy: "Copy", copied: "Copied!", how: "Then", recipes: "All recipes", rights: "Only port what you made or have the right to share.",
-    steps: (a) => [
-      a === "claude" ? `Install <a href="https://claude.com/claude-code">Claude Code</a> and open your game's folder in it.` :
-      a === "cursor" ? `Open your game's folder in <a href="https://cursor.com">Cursor</a> and open the Agent chat.` :
-      a === "codex" ? `Install Codex and run it in your game's folder.` :
-      a === "gemini" ? `Install Gemini CLI and run it in your game's folder.` : `Open your AI coding agent in your game's folder.`,
-      "Paste the prompt and press Enter.",
-      "Answer its questions. When it says so, open the link it gives you and play.",
-    ],
-    p: (e, t, n) => [
-      `Port this project so it runs in a web browser using port-browser-anything (${REPO}).`,
-      e === "auto" ? `I don't know what engine or language it uses: find out with \`${NPX} detect\`.`
-                   : `It is made with ${n}. Use the recipe skills/port-browser-anything/recipes/${e}.md.`,
-      `Run \`${NPX} go\` here, read skills/port-browser-anything/SKILL.md from that repo and follow it step by step. Work on a copy of my project.`,
-      `Build into a "web-build" folder and keep fixing until \`${NPX} check web-build\` has no errors and it works in \`${NPX} serve web-build\`.`,
-      t === "pages" ? "Then help me publish it on GitHub Pages." : t === "itch" ? "Then prepare a zip I can upload to itch.io and tell me which options to tick." : "I only want to play it locally for now.",
-      "I have no programming experience: explain each step simply and only ask me when you need me to do or decide something.",
-    ].join("\n"),
-  },
-  es: {
-    title: "Pon tu juego en el navegador", lead: "Responde tres preguntas, copia el texto y pégalo en tu agente de IA. Él hace el resto y te explica cada paso.",
-    q1: "¿Con qué está hecho tu juego o app?", q2: "¿Qué agente de IA vas a usar?", q3: "¿Dónde quieres publicarlo?",
-    out: "Tu prompt", copy: "Copiar", copied: "¡Copiado!", how: "Después", recipes: "Todas las recetas", rights: "Porta solo lo que hayas hecho tú o tengas derecho a compartir.",
-    steps: (a) => [
-      a === "claude" ? `Instala <a href="https://claude.com/claude-code">Claude Code</a> y abre en él la carpeta de tu juego.` :
-      a === "cursor" ? `Abre la carpeta de tu juego en <a href="https://cursor.com">Cursor</a> y abre el chat de Agent.` :
-      a === "codex" ? `Instala Codex y ejecútalo en la carpeta de tu juego.` :
-      a === "gemini" ? `Instala Gemini CLI y ejecútalo en la carpeta de tu juego.` : `Abre tu agente de IA en la carpeta de tu juego.`,
-      "Pega el prompt y pulsa Enter.",
-      "Responde a sus preguntas. Cuando te lo diga, abre el enlace que te da y juega.",
-    ],
-    p: (e, t, n) => [
-      `Porta este proyecto para que funcione en el navegador usando port-browser-anything (${REPO}).`,
-      e === "auto" ? `No sé con qué motor o lenguaje está hecho: averígualo con \`${NPX} detect\`.`
-                   : `Está hecho con ${n}. Usa la receta skills/port-browser-anything/recipes/${e}.md.`,
-      `Ejecuta \`${NPX} go\` aquí, lee skills/port-browser-anything/SKILL.md de ese repositorio y síguelo paso a paso. Trabaja sobre una copia de mi proyecto.`,
-      `Compila en una carpeta "web-build" y sigue arreglando hasta que \`${NPX} check web-build\` no dé errores y funcione con \`${NPX} serve web-build\`.`,
-      t === "pages" ? "Después ayúdame a publicarlo en GitHub Pages." : t === "itch" ? "Después prepara un zip para subirlo a itch.io y dime qué opciones marcar." : "De momento solo quiero jugarlo en mi PC.",
-      "No sé programar: explícame cada paso de forma sencilla y pregúntame solo cuando necesites que haga o decida algo.",
-    ].join("\n"),
-  },
-};
+const TARGETS = [["pages", "GitHub Pages"], ["itch", "itch.io"], ["local", "Only on my PC"]];
 
-let lang = (navigator.language || "en").startsWith("es") ? "es" : "en";
-const label = (l) => typeof l === "string" ? l : l[lang];
+const STEPS = (a) => [
+  a === "claude" ? `Install <a href="https://claude.com/claude-code">Claude Code</a> and open your game's folder in it.` :
+  a === "cursor" ? `Open your game's folder in <a href="https://cursor.com">Cursor</a> and open the Agent chat.` :
+  a === "codex" ? `Install <a href="https://github.com/openai/codex">Codex</a> and run it in your game's folder.` :
+  a === "gemini" ? `Install <a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a> and run it in your game's folder.` :
+  a === "copilot" ? `Open your game's folder in VS Code and switch Copilot Chat to <b>Agent</b> mode.` :
+  `Open your AI coding agent in your game's folder.`,
+  `You need <a href="https://nodejs.org">Node.js</a> (LTS) installed once, so the agent can run the helper commands.`,
+  "Paste the prompt and press Enter.",
+  "Answer its questions. When it says so, open the link it gives you and play.",
+];
+
+const PROMPT = (e, t, n) => [
+  `Port this project so it runs in a web browser using port-browser-anything (${REPO}).`,
+  e === "auto" ? `I don't know what engine or language it uses: find out with \`${NPX} detect\`.`
+               : `It is made with ${n}. Read the recipe with \`${NPX} recipe ${e}\`.`,
+  `Run \`${NPX} go\` here, then read skills/port-browser-anything/SKILL.md from that repo and follow it step by step. Work on a copy of my project.`,
+  `Build into a "web-build" folder and keep fixing until \`${NPX} check web-build\` has no errors and it works in \`${NPX} serve web-build\`. If something breaks, check \`${NPX} troubleshoot\`.`,
+  t === "pages" ? `Then help me publish it on GitHub Pages (\`${NPX} deploy web-build\`).`
+    : t === "itch" ? `Then make the itch.io zip with \`${NPX} zip web-build\` and tell me which options to tick.`
+    : "I only want to play it locally for now.",
+  "I have no programming experience: explain each step simply and only ask me when you need me to do or decide something.",
+].join("\n");
+
 const val = (name) => document.querySelector(`input[name=${name}]:checked`)?.value;
 
 function options(id, name, list, first) {
-  const el = document.getElementById(id);
-  const keep = val(name) || first;
-  el.innerHTML = list.map(([v, icon, l]) => {
-    const text = l === undefined ? label(icon) : `${icon} ${label(l)}`;
-    return `<label class="opt"><input type="radio" name="${name}" value="${v}" ${v === keep ? "checked" : ""}> ${text}</label>`;
+  document.getElementById(id).innerHTML = list.map(([v, icon, l]) => {
+    const text = l === undefined ? icon : `${icon} ${l}`;
+    return `<label class="opt"><input type="radio" name="${name}" value="${v}" ${v === first ? "checked" : ""}> ${text}</label>`;
   }).join("");
 }
-function render() {
-  document.documentElement.lang = lang;
-  options("engines", "engine", ENGINES, "auto");
-  options("agents", "agent", AGENTS, "claude");
-  options("targets", "target", TARGETS, "pages");
-  document.querySelectorAll("[data-i18n]").forEach((n) => { n.textContent = T[lang][n.dataset.i18n]; });
-  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  update();
-}
 function update() {
-  document.getElementById("prompt").textContent = T[lang].p(val("engine"), val("target"), label(ENGINES.find((x) => x[0] === val("engine"))[2]));
-  document.getElementById("steps").innerHTML = T[lang].steps(val("agent")).map((s) => `<li>${s}</li>`).join("");
+  const e = val("engine");
+  document.getElementById("prompt").textContent = PROMPT(e, val("target"), ENGINES.find((x) => x[0] === e)[2]);
+  document.getElementById("steps").innerHTML = STEPS(val("agent")).map((s) => `<li>${s}</li>`).join("");
 }
+options("engines", "engine", ENGINES, "auto");
+options("agents", "agent", AGENTS, "claude");
+options("targets", "target", TARGETS, "pages");
 document.addEventListener("change", update);
-document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; render(); }));
 document.getElementById("copy").addEventListener("click", async () => {
   await navigator.clipboard.writeText(document.getElementById("prompt").textContent);
   const c = document.getElementById("copied"); c.hidden = false; setTimeout(() => (c.hidden = true), 1800);
 });
-render();
+update();
 </script>
 </body>
 </html>
