@@ -21,7 +21,8 @@ const bold = c(1), dim = c(2), red = c(31), green = c(32), yellow = c(33), cyan 
 
 // ---------- tiny arg parser ----------
 const argv = process.argv.slice(2);
-const cmd = argv[0] && !argv[0].startsWith("-") ? argv.shift() : "help";
+const GLOBAL = new Set(["--version", "-v", "--help", "-h"]);
+const cmd = argv[0] && (!argv[0].startsWith("-") || GLOBAL.has(argv[0])) ? argv.shift() : "help";
 const flags = {};
 const pos = [];
 for (let i = 0; i < argv.length; i++) {
@@ -204,7 +205,7 @@ ${bold("Then:")}
     console.log(`\nDone. Open your agent and say: ${cyan('"Port this to the browser with port-browser-anything"')}`);
   },
 };
-commands["--help"] = commands.help; commands["-h"] = commands.help; commands["--version"] = commands.version;
+commands["--help"] = commands.help; commands["-h"] = commands.help; commands["--version"] = commands.version; commands["-v"] = commands.version;
 
 const run = commands[cmd];
 if (!run) { console.error(red(`Unknown command "${cmd}".`)); await commands.help(); process.exit(2); }

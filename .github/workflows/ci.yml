@@ -16,3 +16,7 @@ jobs:
           node-version: ${{ matrix.node }}
       - run: npm test
       - run: node bin/pba.mjs detect examples/pygame-hello
+      - name: CLI runs as an executable (catches CRLF shebangs)
+        if: runner.os != 'Windows'
+        run: ./bin/pba.mjs --version
+      - run: npm pack --dry-run
