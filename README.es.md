@@ -20,10 +20,10 @@ Inspirado en la familia *-anything* ([CLI-Anything](https://github.com/HKUDS/CLI
 
 ```text
 Porta este proyecto para que funcione en el navegador usando port-browser-anything
-(https://github.com/jekooo2814/port-browser-anything). Ejecuta
-`npx github:jekooo2814/port-browser-anything go`, lee
+(https://github.com/jekooo2814/port-browser-anything). Clona ese repositorio en mi carpeta de usuario (no dentro de este proyecto),
+instala su CLI con `npm install -g <esa carpeta>` y ejecuta `pba go` aquí. Lee
 skills/port-browser-anything/SKILL.md de ese repositorio y síguelo paso a paso hasta que
-`npx github:jekooo2814/port-browser-anything check web-build` no dé errores. Después ayúdame a publicarlo.
+`pba check web-build` no dé errores. Después ayúdame a publicarlo.
 No sé programar: explícame cada paso de forma sencilla y pregúntame solo cuando me necesites.
 ```
 
@@ -36,9 +36,12 @@ No sé programar: explícame cada paso de forma sencilla y pregúntame solo cuan
 ### Instalar el skill de forma permanente (opcional)
 
 ```sh
-npx github:jekooo2814/port-browser-anything setup            # skill para Claude Code + Codex
-npx github:jekooo2814/port-browser-anything setup --project  # + AGENTS.md, GEMINI.md y regla de Cursor
+git clone --depth 1 https://github.com/jekooo2814/port-browser-anything.git
+npm install -g ./port-browser-anything   # ya puedes usar `pba` en cualquier carpeta
+pba setup                                # skill para Claude Code + Codex
+pba setup --project                      # + AGENTS.md, GEMINI.md y regla de Cursor
 ```
+(Si no se permite la instalación global: `node port-browser-anything/bin/pba.mjs <comando>`.)
 
 Plugin de Claude Code:
 
@@ -59,7 +62,7 @@ Después solo di: *"porta esto al navegador"*.
 
 ## 🧰 La CLI (`pba`)
 
-Sin instalar, sin dependencias, Node ≥ 18: `npx github:jekooo2814/port-browser-anything <comando>`
+Sin dependencias, Node ≥ 18. Instálala como arriba y usa `pba <comando>`.
 
 | Comando | Qué hace |
 |---|---|

@@ -5,7 +5,7 @@
 ## Use
 - Workflow to follow: https://github.com/jekooo2814/port-browser-anything/blob/main/skills/port-browser-anything/SKILL.md
 - Recipes (one per engine): https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes
-- CLI: `npx github:jekooo2814/port-browser-anything <go|detect|doctor|prompt|recipes|check|wrap|serve|deploy|setup>`
+- CLI: `git clone --depth 1 https://github.com/jekooo2814/port-browser-anything.git && npm install -g ./port-browser-anything`, then `pba <go|detect|doctor|prompt|recipes|check|wrap|serve|deploy|setup>` (or `node port-browser-anything/bin/pba.mjs …`)
 
 ## Workflow summary
 1. Work on a copy. Only port what the user has the rights to.

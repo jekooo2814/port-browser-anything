@@ -27,10 +27,10 @@ Inspired by the *-anything* family ([CLI-Anything](https://github.com/HKUDS/CLI-
 
 ```text
 Port this project so it runs in a web browser using port-browser-anything
-(https://github.com/jekooo2814/port-browser-anything). Run
-`npx github:jekooo2814/port-browser-anything go`, read
+(https://github.com/jekooo2814/port-browser-anything). Clone that repo into my home folder (not into this project),
+install its CLI with `npm install -g <that folder>` and run `pba go` here. Read
 skills/port-browser-anything/SKILL.md from that repo and follow it step by step until
-`npx github:jekooo2814/port-browser-anything check web-build` has no errors. Then help me publish it.
+`pba check web-build` has no errors. Then help me publish it.
 I have no programming experience: explain each step simply and only ask me when you need me.
 ```
 
@@ -43,8 +43,14 @@ I have no programming experience: explain each step simply and only ask me when 
 ### Install the skill permanently (optional)
 
 ```sh
-npx github:jekooo2814/port-browser-anything setup            # Claude Code + Codex skill
-npx github:jekooo2814/port-browser-anything setup --project  # + AGENTS.md, GEMINI.md, Cursor rule in this project
+git clone --depth 1 https://github.com/jekooo2814/port-browser-anything.git
+npm install -g ./port-browser-anything      # now `pba` works everywhere
+```
+(If global install is not allowed: `node port-browser-anything/bin/pba.mjs <command>`.)
+
+```sh
+pba setup             # Claude Code + Codex skill
+pba setup --project   # + AGENTS.md, GEMINI.md, Cursor rule in this project
 ```
 
 Claude Code plugin:
@@ -72,7 +78,7 @@ The agent follows [`SKILL.md`](skills/port-browser-anything/SKILL.md): **analyse
 
 ## 🧰 The helper CLI (`pba`)
 
-No install, zero dependencies, Node ≥ 18: `npx github:jekooo2814/port-browser-anything <command>`
+Zero dependencies, Node ≥ 18. Install it as shown above, then `pba <command>`.
 
 | Command | What it does |
 |---|---|
@@ -119,7 +125,7 @@ No install, zero dependencies, Node ≥ 18: `npx github:jekooo2814/port-browser-
 [`examples/pygame-hello`](examples/pygame-hello) is a tiny pygame game written the browser-friendly way:
 
 ```sh
-npx github:jekooo2814/port-browser-anything detect examples/pygame-hello   # → Python + pygame, recipe pygame
+pba detect examples/pygame-hello   # → Python + pygame, recipe pygame
 pip install pygbag && python -m pygbag examples/pygame-hello                 # → http://localhost:8000
 ```
 

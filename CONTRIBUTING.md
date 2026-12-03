@@ -9,6 +9,6 @@ Thanks for helping more games reach the browser!
 4. Add a row to the recipes table in `README.md`.
 
 ## Rules
-- Zero runtime dependencies in the CLI (it runs through `npx github:…`).
+- Zero runtime dependencies in the CLI (users install it straight from a git clone).
 - Only document legal paths: no ROM sites, no DRM circumvention.
 - Test claims: if a recipe says a flag works, you have run it.

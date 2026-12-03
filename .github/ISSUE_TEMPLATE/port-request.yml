@@ -12,7 +12,7 @@ body:
   - type: textarea
     id: detect
     attributes:
-      label: Output of `npx github:jekooo2814/port-browser-anything detect --json`
+      label: Output of `pba detect --json`
       render: json
   - type: textarea
     id: what
