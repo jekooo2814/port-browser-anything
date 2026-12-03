@@ -1,0 +1,19 @@
+name: 🐛 Bug in the CLI or a recipe
+description: Something in pba or a recipe is wrong
+labels: [bug]
+body:
+  - type: input
+    id: cmd
+    attributes:
+      label: Command or recipe
+      placeholder: pba check web-build / recipes/unity.md
+    validations:
+      required: true
+  - type: textarea
+    id: out
+    attributes:
+      label: What happened and what you expected
+  - type: input
+    id: env
+    attributes:
+      label: OS and Node version

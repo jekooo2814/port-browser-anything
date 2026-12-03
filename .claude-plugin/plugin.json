@@ -1,0 +1,10 @@
+{
+  "name": "port-browser-anything",
+  "version": "0.1.0",
+  "description": "Port any game or app to the web browser: engine detection, 24 porting recipes, checks and publishing.",
+  "author": { "name": "port-browser-anything contributors" },
+  "homepage": "https://github.com/jekooo2814/port-browser-anything",
+  "repository": "https://github.com/jekooo2814/port-browser-anything",
+  "license": "MIT",
+  "keywords": ["webassembly", "html5", "port", "browser", "game"]
+}

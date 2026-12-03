@@ -1,0 +1,27 @@
+name: 🎮 Port request / new engine
+description: Ask for a recipe for an engine, language or format that is missing or not working
+labels: [recipe]
+body:
+  - type: input
+    id: engine
+    attributes:
+      label: Engine / language / format (and version)
+      placeholder: e.g. Cocos2d-x 3.17, Clickteam Fusion 2.5, Pyxel…
+    validations:
+      required: true
+  - type: textarea
+    id: detect
+    attributes:
+      label: Output of `npx github:jekooo2814/port-browser-anything detect --json`
+      render: json
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / what did your AI agent get stuck on?
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Rights
+      options:
+        - label: I made this project or have the right to redistribute it.
+          required: true

@@ -1,0 +1,16 @@
+# port-browser-anything
+
+> Skill + zero-dependency CLI that lets an AI coding agent port any game or app (Godot, Unity, pygame, C/C++, Rust, Go, C#, Java, LÖVE, Ren'Py, RPG Maker, GameMaker, Flash, DOS, Electron, Python…) to the web browser, verify it and publish it. Written for users with no programming experience.
+
+## Use
+- Workflow to follow: https://github.com/jekooo2814/port-browser-anything/blob/main/skills/port-browser-anything/SKILL.md
+- Recipes (one per engine): https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes
+- CLI: `npx github:jekooo2814/port-browser-anything <go|detect|doctor|prompt|recipes|check|wrap|serve|deploy|setup>`
+
+## Workflow summary
+1. Work on a copy. Only port what the user has the rights to.
+2. `detect` → read the recipe → tell the user plan, difficulty and limitations.
+3. Strategy ladder: engine web export > recompile to WebAssembly > web emulator/VM > rewrite.
+4. Build into `web-build/`; loop `check` → `serve` → read browser console → fix.
+5. Done = 0 check errors, no console errors, gameplay reachable, input + audio work, saves persist, works from a sub-folder URL.
+6. Publish (with the user's OK): `deploy` (GitHub Pages) or itch.io zip. Report in plain language.

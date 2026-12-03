@@ -1,0 +1,11 @@
+{
+  "name": "port-browser-anything",
+  "owner": { "name": "jekooo2814" },
+  "plugins": [
+    {
+      "name": "port-browser-anything",
+      "source": "./",
+      "description": "Port any game or app to the web browser with your AI agent."
+    }
+  ]
+}

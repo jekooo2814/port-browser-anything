@@ -1,0 +1,18 @@
+{
+  "name": "port-browser-anything",
+  "version": "0.1.0",
+  "description": "Bring any game or app to the web browser with your AI coding agent. Detects the engine, picks the porting recipe, checks, wraps, serves and deploys the web build.",
+  "type": "module",
+  "bin": {
+    "pba": "bin/pba.mjs",
+    "port-browser-anything": "bin/pba.mjs"
+  },
+  "files": ["bin", "src", "templates", "skills"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["webassembly", "wasm", "html5", "port", "browser", "game", "emscripten", "godot", "unity", "pygame", "ai", "agent", "claude-code", "skill"],
+  "repository": { "type": "git", "url": "git+https://github.com/jekooo2814/port-browser-anything.git" },
+  "license": "MIT"
+}
