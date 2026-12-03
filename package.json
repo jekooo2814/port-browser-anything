@@ -1,6 +1,6 @@
 {
   "name": "port-browser-anything",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bring any game or app to the web browser with your AI coding agent. Detects the engine, picks the porting recipe, checks, wraps, serves and deploys the web build.",
   "type": "module",
   "bin": {
