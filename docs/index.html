@@ -80,7 +80,7 @@
 
 <script>
 const REPO = "https://github.com/jekooo2814/port-browser-anything";
-const NPX = "pba";
+const NPX = "npx port-browser-anything";
 const ENGINES = [
   ["auto", "🔍", { en: "I don't know", es: "No lo sé" }],
   ["godot", "🤖", "Godot"], ["unity", "🎲", "Unity"], ["pygame", "🐍", "Python / pygame"],
@@ -113,7 +113,7 @@ const T = {
       `Port this project so it runs in a web browser using port-browser-anything (${REPO}).`,
       e === "auto" ? `I don't know what engine or language it uses: find out with \`${NPX} detect\`.`
                    : `It is made with ${n}. Use the recipe skills/port-browser-anything/recipes/${e}.md.`,
-      `Clone that repo into my home folder (not into this project), install its CLI with \`npm install -g <that folder>\` and run \`pba go\` here. Read skills/port-browser-anything/SKILL.md from that repo and follow it step by step. Work on a copy of my project.`,
+      `Run \`${NPX} go\` here, read skills/port-browser-anything/SKILL.md from that repo and follow it step by step. Work on a copy of my project.`,
       `Build into a "web-build" folder and keep fixing until \`${NPX} check web-build\` has no errors and it works in \`${NPX} serve web-build\`.`,
       t === "pages" ? "Then help me publish it on GitHub Pages." : t === "itch" ? "Then prepare a zip I can upload to itch.io and tell me which options to tick." : "I only want to play it locally for now.",
       "I have no programming experience: explain each step simply and only ask me when you need me to do or decide something.",
@@ -135,7 +135,7 @@ const T = {
       `Porta este proyecto para que funcione en el navegador usando port-browser-anything (${REPO}).`,
       e === "auto" ? `No sé con qué motor o lenguaje está hecho: averígualo con \`${NPX} detect\`.`
                    : `Está hecho con ${n}. Usa la receta skills/port-browser-anything/recipes/${e}.md.`,
-      `Clona ese repositorio en mi carpeta de usuario (no dentro de este proyecto), instala su CLI con \`npm install -g <esa carpeta>\` y ejecuta \`pba go\` aquí. Lee skills/port-browser-anything/SKILL.md de ese repositorio y síguelo paso a paso. Trabaja sobre una copia de mi proyecto.`,
+      `Ejecuta \`${NPX} go\` aquí, lee skills/port-browser-anything/SKILL.md de ese repositorio y síguelo paso a paso. Trabaja sobre una copia de mi proyecto.`,
       `Compila en una carpeta "web-build" y sigue arreglando hasta que \`${NPX} check web-build\` no dé errores y funcione con \`${NPX} serve web-build\`.`,
       t === "pages" ? "Después ayúdame a publicarlo en GitHub Pages." : t === "itch" ? "Después prepara un zip para subirlo a itch.io y dime qué opciones marcar." : "De momento solo quiero jugarlo en mi PC.",
       "No sé programar: explícame cada paso de forma sencilla y pregúntame solo cuando necesites que haga o decida algo.",

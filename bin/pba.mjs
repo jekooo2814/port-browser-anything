@@ -60,8 +60,7 @@ function promptFor(res, target) {
   return [
     `Port this project so it runs in a web browser, using port-browser-anything (${REPO}).`,
     `${what}`,
-    `If \`pba\` is not installed, clone that repo into my home folder (not into this project) and run \`npm install -g <that folder>\`.`,
-    `Follow skills/port-browser-anything/SKILL.md from that repo step by step: analyse, pick the strategy, build the web version into a "web-build" folder, run \`pba check web-build\` until it reports no errors, test it with \`pba serve web-build\`, then ${target === "itch" ? "prepare a zip for itch.io" : "publish it to GitHub Pages"}.`,
+    `Follow skills/port-browser-anything/SKILL.md from that repo step by step: analyse, pick the strategy, build the web version into a "web-build" folder, run \`npx port-browser-anything check web-build\` until it reports no errors, test it with \`npx port-browser-anything serve web-build\`, then ${target === "itch" ? "prepare a zip for itch.io" : "publish it to GitHub Pages"}.`,
     `I have no programming experience: explain each step in simple words, do the work for me, and only ask me when you need me to click something or decide.`,
   ].join("\n");
 }
@@ -193,7 +192,7 @@ ${bold("Then:")}
       console.log(`  ${green("✔")} ${who}: ${dst}`);
     }
     if (flags.project) {
-      const pointer = `# Porting to the browser\n\nWhen asked to port this project to the web/browser, follow the port-browser-anything skill:\n${REPO}/blob/main/skills/port-browser-anything/SKILL.md\n(also installed locally in ~/.claude/skills/port-browser-anything/SKILL.md).\nUse the \`pba\` CLI (\`pba detect|check|serve|wrap|deploy\`) for the helper commands; install: clone the repo and \`npm install -g <clone>\`.\n`;
+      const pointer = `# Porting to the browser\n\nWhen asked to port this project to the web/browser, follow the port-browser-anything skill:\n${REPO}/blob/main/skills/port-browser-anything/SKILL.md\n(also installed locally in ~/.claude/skills/port-browser-anything/SKILL.md).\nUse \`npx port-browser-anything <detect|check|serve|wrap|deploy>\` for the helper commands.\n`;
       const files = { "AGENTS.md": pointer, "GEMINI.md": pointer, ".cursor/rules/port-browser-anything.mdc": `---\ndescription: Port this project to run in a web browser\nalwaysApply: false\n---\n${pointer}` };
       for (const [f, body] of Object.entries(files)) {
         if (fs.existsSync(f)) { console.log(`  ${yellow("!")} ${f} exists, left untouched (add the line yourself)`); continue; }

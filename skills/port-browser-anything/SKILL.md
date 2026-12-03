@@ -8,16 +8,15 @@ description: Port any game or desktop app (Godot, Unity, pygame, C/C++, Rust, Go
 You are porting the user's game or app so it runs in a web browser. The user may have **no programming
 experience**. You do the technical work; they only click, decide, and play-test.
 
-Helper CLI `pba` (zero dependencies, Node ≥ 18). If `pba --version` fails, install it once, **outside** the
-user's project (e.g. in their home folder):
+Helper CLI (zero dependencies, Node ≥ 18), published on npm:
 
 ```sh
-git clone --depth 1 https://github.com/jekooo2814/port-browser-anything.git
-npm install -g ./port-browser-anything
+npx port-browser-anything <command>
 ```
 
-If a global install is not allowed, call it as `node <clone>/bin/pba.mjs <command>`. The recipes mentioned
-below are in `<clone>/skills/port-browser-anything/recipes/`. Commands: `go`, `detect`, `doctor`, `prompt`, `recipes`, `check`, `wrap`, `serve`, `deploy`, `setup`.
+Below it is written as `pba` (that is the command name if the user installed it with
+`npm install -g port-browser-anything`). The recipes mentioned below are next to this file in `recipes/`, and
+online at https://github.com/jekooo2814/port-browser-anything/tree/main/skills/port-browser-anything/recipes. Commands: `go`, `detect`, `doctor`, `prompt`, `recipes`, `check`, `wrap`, `serve`, `deploy`, `setup`.
 
 ---
 

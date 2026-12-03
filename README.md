@@ -9,6 +9,7 @@ Godot · Unity · pygame · C/C++ · Rust · Go · C# · Java · LÖVE · Ren'Py
 <a href="#-quick-start"><img src="https://img.shields.io/badge/Quick_Start-2_min-blue?style=for-the-badge" alt="Quick start"></a>
 <a href="https://jekooo2814.github.io/port-browser-anything/"><img src="https://img.shields.io/badge/Prompt_builder-open-ff69b4?style=for-the-badge" alt="Prompt builder"></a>
 <a href="skills/port-browser-anything/recipes"><img src="https://img.shields.io/badge/Recipes-24-green?style=for-the-badge" alt="Recipes"></a>
+<a href="https://www.npmjs.com/package/port-browser-anything"><img src="https://img.shields.io/npm/v/port-browser-anything?style=for-the-badge&color=cb3837" alt="npm"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT"></a>
 </p>
 
@@ -27,10 +28,9 @@ Inspired by the *-anything* family ([CLI-Anything](https://github.com/HKUDS/CLI-
 
 ```text
 Port this project so it runs in a web browser using port-browser-anything
-(https://github.com/jekooo2814/port-browser-anything). Clone that repo into my home folder (not into this project),
-install its CLI with `npm install -g <that folder>` and run `pba go` here. Read
+(https://github.com/jekooo2814/port-browser-anything). Run `npx port-browser-anything go` here, read
 skills/port-browser-anything/SKILL.md from that repo and follow it step by step until
-`pba check web-build` has no errors. Then help me publish it.
+`npx port-browser-anything check web-build` has no errors. Then help me publish it.
 I have no programming experience: explain each step simply and only ask me when you need me.
 ```
 
@@ -43,14 +43,8 @@ I have no programming experience: explain each step simply and only ask me when 
 ### Install the skill permanently (optional)
 
 ```sh
-git clone --depth 1 https://github.com/jekooo2814/port-browser-anything.git
-npm install -g ./port-browser-anything      # now `pba` works everywhere
-```
-(If global install is not allowed: `node port-browser-anything/bin/pba.mjs <command>`.)
-
-```sh
-pba setup             # Claude Code + Codex skill
-pba setup --project   # + AGENTS.md, GEMINI.md, Cursor rule in this project
+npx port-browser-anything setup             # Claude Code + Codex skill
+npx port-browser-anything setup --project   # + AGENTS.md, GEMINI.md, Cursor rule in this project
 ```
 
 Claude Code plugin:
@@ -78,7 +72,7 @@ The agent follows [`SKILL.md`](skills/port-browser-anything/SKILL.md): **analyse
 
 ## 🧰 The helper CLI (`pba`)
 
-Zero dependencies, Node ≥ 18. Install it as shown above, then `pba <command>`.
+Zero dependencies, Node ≥ 18. Run it with `npx port-browser-anything <command>`, or install it once with `npm install -g port-browser-anything` and type `pba <command>`. Below, `pba` = `npx port-browser-anything`.
 
 | Command | What it does |
 |---|---|
@@ -125,7 +119,7 @@ Zero dependencies, Node ≥ 18. Install it as shown above, then `pba <command>`.
 [`examples/pygame-hello`](examples/pygame-hello) is a tiny pygame game written the browser-friendly way:
 
 ```sh
-pba detect examples/pygame-hello   # → Python + pygame, recipe pygame
+npx port-browser-anything detect examples/pygame-hello   # → Python + pygame, recipe pygame
 pip install pygbag && python -m pygbag examples/pygame-hello                 # → http://localhost:8000
 ```
 

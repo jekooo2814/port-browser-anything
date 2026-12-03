@@ -20,10 +20,9 @@ Inspirado en la familia *-anything* ([CLI-Anything](https://github.com/HKUDS/CLI
 
 ```text
 Porta este proyecto para que funcione en el navegador usando port-browser-anything
-(https://github.com/jekooo2814/port-browser-anything). Clona ese repositorio en mi carpeta de usuario (no dentro de este proyecto),
-instala su CLI con `npm install -g <esa carpeta>` y ejecuta `pba go` aquí. Lee
+(https://github.com/jekooo2814/port-browser-anything). Ejecuta `npx port-browser-anything go` aquí, lee
 skills/port-browser-anything/SKILL.md de ese repositorio y síguelo paso a paso hasta que
-`pba check web-build` no dé errores. Después ayúdame a publicarlo.
+`npx port-browser-anything check web-build` no dé errores. Después ayúdame a publicarlo.
 No sé programar: explícame cada paso de forma sencilla y pregúntame solo cuando me necesites.
 ```
 
@@ -36,12 +35,9 @@ No sé programar: explícame cada paso de forma sencilla y pregúntame solo cuan
 ### Instalar el skill de forma permanente (opcional)
 
 ```sh
-git clone --depth 1 https://github.com/jekooo2814/port-browser-anything.git
-npm install -g ./port-browser-anything   # ya puedes usar `pba` en cualquier carpeta
-pba setup                                # skill para Claude Code + Codex
-pba setup --project                      # + AGENTS.md, GEMINI.md y regla de Cursor
+npx port-browser-anything setup             # skill para Claude Code + Codex
+npx port-browser-anything setup --project   # + AGENTS.md, GEMINI.md y regla de Cursor
 ```
-(Si no se permite la instalación global: `node port-browser-anything/bin/pba.mjs <comando>`.)
 
 Plugin de Claude Code:
 
@@ -62,7 +58,7 @@ Después solo di: *"porta esto al navegador"*.
 
 ## 🧰 La CLI (`pba`)
 
-Sin dependencias, Node ≥ 18. Instálala como arriba y usa `pba <comando>`.
+Sin dependencias, Node ≥ 18. Úsala con `npx port-browser-anything <comando>`, o instálala una vez con `npm install -g port-browser-anything` y escribe `pba <comando>`. Abajo, `pba` = `npx port-browser-anything`.
 
 | Comando | Qué hace |
 |---|---|

@@ -43,6 +43,6 @@ El workflow [`release.yml`](.github/workflows/release.yml) comprueba que la etiq
 
 Mantén también `version` de `.claude-plugin/plugin.json` igual que la de `package.json`.
 
-## 4. Después de la primera publicación
+## 4. Nota sobre las publicaciones por etapas
 
-Cambia las instrucciones de instalación (README.md, README.es.md, SKILL.md, llms.txt, docs/index.html y el prompt de `bin/pba.mjs`) de `git clone` + `npm install -g` a `npx port-browser-anything <comando>`, dejando el método con `git clone` como alternativa.
+npm puede retener una versión nueva como *staged release* (aparece una versión `0.0.0-stage` de reserva) hasta que la apruebes en npmjs.com con tu verificación en dos pasos. Hasta entonces `npx` instala la reserva vacía: comprueba siempre `npm view port-browser-anything dist-tags`.
